@@ -45,6 +45,15 @@ Claude Desktop 使用同一条命令，写进 `claude_desktop_config.json` 的 `
 | `douyin_video_comments` | 抖音一级评论 |
 | `xhs_resolve_id` | 小红书链接解析 |
 | `xhs_note_comments` | 小红书一级评论 |
+| `channels_search_accounts` | 视频号搜号 |
+| `channels_feeds_search` | 视频号号内搜索 |
+| `channels_convert_id` | 视频号 export_id 换 feed_id |
+| `channels_feed_metrics` | 视频号作品互动数 |
+| `channels_resolve_account` | 视频号账号解析 |
+| `channels_profile` | 视频号账号资料 |
+| `channels_feeds_list` | 视频号作品列表 |
+| `channels_resolve_feed` | 视频号作品短链解析 |
+| `channels_feed_comments` | 视频号一级评论 |
 
 `ok` 为 false，或 `error_code` 为 `INSUFFICIENT_BALANCE` 时停止。翻页只回传上一轮的 `data.next_cursor`。用户没有要求下一页时不要继续翻。
 

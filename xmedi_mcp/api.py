@@ -267,6 +267,125 @@ def xhs_note_comments(
     )
 
 
+def channels_search_accounts(
+    keyword: str,
+    page: int | None = None,
+    page_size: int | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not keyword:
+        return as_error_json(XmediError("VALIDATION_ERROR", "keyword 必填"))
+    return call(
+        "channels_search_accounts",
+        compact(keyword=keyword, page=page, page_size=page_size),
+        client=client,
+    )
+
+
+def channels_resolve_account(
+    url: str | None = None,
+    username: str | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    return _one(
+        "channels_resolve_account",
+        "url（分享短链）与 username（sph 短号）只能填一个。昵称不能用来解析，要按昵称找号请用 channels_search_accounts。",
+        client,
+        url=url,
+        username=username,
+    )
+
+
+def channels_profile(
+    channel_id: str,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not channel_id:
+        return as_error_json(XmediError("VALIDATION_ERROR", "channel_id 必填，形如 v2_…@finder"))
+    return call("channels_profile", compact(channel_id=channel_id), client=client)
+
+
+def channels_feeds_list(
+    channel_id: str,
+    cursor: str | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not channel_id:
+        return as_error_json(XmediError("VALIDATION_ERROR", "channel_id 必填，形如 v2_…@finder"))
+    return call("channels_feeds_list", compact(channel_id=channel_id, cursor=cursor), client=client)
+
+
+def channels_feeds_search(
+    channel_id: str,
+    keyword: str,
+    cursor: str | None = None,
+    page: int | None = None,
+    page_size: int | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not channel_id:
+        return as_error_json(XmediError("VALIDATION_ERROR", "channel_id 必填，形如 v2_…@finder"))
+    if not keyword:
+        return as_error_json(XmediError("VALIDATION_ERROR", "keyword 必填"))
+    return call(
+        "channels_feeds_search",
+        compact(channel_id=channel_id, keyword=keyword, cursor=cursor, page=page, page_size=page_size),
+        client=client,
+    )
+
+
+def channels_convert_id(
+    export_id: str,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not export_id:
+        return as_error_json(XmediError("VALIDATION_ERROR", "export_id 必填，形如 export/ 开头。反向转换不支持。"))
+    return call("channels_convert_id", compact(export_id=export_id), client=client)
+
+
+def channels_feed_metrics(
+    feed_id: str,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not feed_id:
+        return as_error_json(XmediError("VALIDATION_ERROR", "feed_id 必填。export_id 先用 channels_convert_id 转换。"))
+    return call("channels_feed_metrics", compact(feed_id=feed_id), client=client)
+
+
+def channels_resolve_feed(
+    url: str,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not url:
+        return as_error_json(XmediError("VALIDATION_ERROR", "url 必填，传视频号分享短链。已经有 feed_id 时不要调用。"))
+    return call("channels_resolve_feed", compact(url=url), client=client)
+
+
+def channels_feed_comments(
+    feed_id: str,
+    cursor: str | None = None,
+    page: int | None = None,
+    page_size: int | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    if not feed_id:
+        return as_error_json(XmediError("VALIDATION_ERROR", "feed_id 必填。export_id 先用 channels_convert_id 转换。"))
+    return call(
+        "channels_feed_comments",
+        compact(feed_id=feed_id, cursor=cursor, page=page, page_size=page_size),
+        client=client,
+    )
+
+
 def _one(
     name: str,
     message: str,

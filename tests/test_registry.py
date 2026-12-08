@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_tools_are_unique_and_named():
     names = [item.name for item in TOOLS]
     slugs = [item.slug for item in TOOLS]
-    assert len(names) == 12
+    assert len(names) == 21
     assert len(names) == len(set(names))
     assert len(slugs) == len(set(slugs))
     skills = {item.skill for item in TOOLS}

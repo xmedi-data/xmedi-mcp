@@ -107,6 +107,87 @@
       "path": "/xhs/notes/comments",
       "paging": "cursor",
       "billable": true
+    },
+    {
+      "name": "channels_search_accounts",
+      "slug": "wechat.channels.search",
+      "skill": "xmedi-social-search",
+      "method": "POST",
+      "path": "/wechat/channels/search",
+      "paging": "page",
+      "billable": true
+    },
+    {
+      "name": "channels_resolve_account",
+      "slug": "wechat.channels.resolve",
+      "skill": "xmedi-account-posts",
+      "method": "POST",
+      "path": "/wechat/channels/resolve",
+      "paging": "none",
+      "billable": true
+    },
+    {
+      "name": "channels_profile",
+      "slug": "wechat.channels.profile",
+      "skill": "xmedi-account-posts",
+      "method": "POST",
+      "path": "/wechat/channels/profile",
+      "paging": "none",
+      "billable": true
+    },
+    {
+      "name": "channels_feeds_list",
+      "slug": "wechat.channels.feeds",
+      "skill": "xmedi-account-posts",
+      "method": "POST",
+      "path": "/wechat/channels/feeds/list",
+      "paging": "cursor",
+      "billable": true
+    },
+    {
+      "name": "channels_feeds_search",
+      "slug": "wechat.channels.feeds.search",
+      "skill": "xmedi-social-search",
+      "method": "POST",
+      "path": "/wechat/channels/feeds/search",
+      "paging": "cursor",
+      "billable": true
+    },
+    {
+      "name": "channels_convert_id",
+      "slug": "wechat.channels.feeds.convert-id",
+      "skill": "xmedi-social-search",
+      "method": "POST",
+      "path": "/wechat/channels/feeds/convert-id",
+      "paging": "none",
+      "billable": true
+    },
+    {
+      "name": "channels_feed_metrics",
+      "slug": "wechat.channels.feeds.metrics",
+      "skill": "xmedi-social-search",
+      "method": "POST",
+      "path": "/wechat/channels/feeds/metrics",
+      "paging": "none",
+      "billable": true
+    },
+    {
+      "name": "channels_resolve_feed",
+      "slug": "wechat.channels.ids.resolve",
+      "skill": "xmedi-comments",
+      "method": "POST",
+      "path": "/wechat/channels/ids/resolve",
+      "paging": "none",
+      "billable": true
+    },
+    {
+      "name": "channels_feed_comments",
+      "slug": "wechat.channels.comments",
+      "skill": "xmedi-comments",
+      "method": "POST",
+      "path": "/wechat/channels/feeds/comments",
+      "paging": "cursor",
+      "billable": true
     }
   ]
 }

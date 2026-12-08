@@ -191,6 +191,89 @@ def xhs_note_comments(
     )
 
 
+@mcp.tool()
+def channels_search_accounts(
+    keyword: str,
+    page: int | None = None,
+    page_size: int | None = None,
+) -> str:
+    """按关键词搜索视频号账号，返回候选号和 channel_id。页码翻页（page 从 1 起），不是游标。找到候选后按昵称确认是哪一个，再取 channel_id 用。"""
+    return api.channels_search_accounts(keyword, page=page, page_size=page_size)
+
+
+@mcp.tool()
+def channels_resolve_account(
+    url: str | None = None,
+    username: str | None = None,
+) -> str:
+    """把视频号分享短链或 sph 短号解析成 channel_id。url 与 username 只能填一个。昵称不能用来解析——只有昵称时用 channels_search_accounts 搜候选。"""
+    return api.channels_resolve_account(url=url, username=username)
+
+
+@mcp.tool()
+def channels_profile(
+    channel_id: str,
+) -> str:
+    """查询视频号账号资料和粉丝数。channel_id 形如 v2_…@finder。"""
+    return api.channels_profile(channel_id)
+
+
+@mcp.tool()
+def channels_feeds_list(
+    channel_id: str,
+    cursor: str | None = None,
+) -> str:
+    """拉取一个视频号的作品列表。channel_id 形如 v2_…@finder。没有 channel_id 时停下来问用户，不要按昵称猜测。下一页回传 data.next_cursor。列表不含互动数。"""
+    return api.channels_feeds_list(channel_id, cursor=cursor)
+
+
+@mcp.tool()
+def channels_feeds_search(
+    channel_id: str,
+    keyword: str,
+    cursor: str | None = None,
+    page: int | None = None,
+    page_size: int | None = None,
+) -> str:
+    """在一个视频号内按关键词搜作品。返回的是 export/ 开头、会过期的 export_id，不是 feed_id；评论和互动接口要的 feed_id 用 channels_convert_id 换。"""
+    return api.channels_feeds_search(channel_id, keyword, cursor=cursor, page=page, page_size=page_size)
+
+
+@mcp.tool()
+def channels_convert_id(
+    export_id: str,
+) -> str:
+    """把号内搜索返回的 export_id 换成作品 feed_id（返回里的 object_id）。反向转换不支持。已经是 feed_id 时不要调用。"""
+    return api.channels_convert_id(export_id)
+
+
+@mcp.tool()
+def channels_feed_metrics(
+    feed_id: str,
+) -> str:
+    """查询一条视频号作品的阅读、点赞等互动数据。feed_id 超过 JS 安全整数，按字符串原样保存和传递，不要转成数字。"""
+    return api.channels_feed_metrics(feed_id)
+
+
+@mcp.tool()
+def channels_resolve_feed(
+    url: str,
+) -> str:
+    """把视频号作品分享短链解析成作品信息。已经有 feed_id 时不要调用。"""
+    return api.channels_resolve_feed(url)
+
+
+@mcp.tool()
+def channels_feed_comments(
+    feed_id: str,
+    cursor: str | None = None,
+    page: int | None = None,
+    page_size: int | None = None,
+) -> str:
+    """拉取一条视频号作品的一级评论。只接 feed_id；手里是 export_id 时先用 channels_convert_id 换，是分享短链时先用 channels_resolve_feed。下一页回传 data.next_cursor。"""
+    return api.channels_feed_comments(feed_id, cursor=cursor, page=page, page_size=page_size)
+
+
 def main() -> None:
     mcp.run()
 

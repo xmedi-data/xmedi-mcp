@@ -92,6 +92,34 @@ def test_detail_rejects_two_identifiers_without_http():
     assert payload["error_code"] == "VALIDATION_ERROR"
 
 
+def test_channels_resolve_account_rejects_two_inputs_without_http():
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise AssertionError("should not call")
+
+    raw = api.channels_resolve_account(url="https://channels.weixin.qq.com/x", username="sphABC", client=_client(handler))
+    payload = json.loads(raw)
+    assert payload["error_code"] == "VALIDATION_ERROR"
+
+
+def test_channels_feeds_list_requires_channel_id_and_posts_body():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["path"] = request.url.path
+        seen["body"] = json.loads(request.content.decode())
+        return httpx.Response(200, json={"code": 0, "message": "ok", "data": {"items": [], "has_more": False}})
+
+    missing = json.loads(api.channels_feeds_list("", client=_client(handler)))
+    assert missing["error_code"] == "VALIDATION_ERROR"
+    assert "path" not in seen
+
+    raw = api.channels_feeds_list("v2_x@finder", cursor="c1", client=_client(handler))
+    payload = json.loads(raw)
+    assert seen["path"] == "/api/v1/wechat/channels/feeds/list"
+    assert seen["body"] == {"channel_id": "v2_x@finder", "cursor": "c1"}
+    assert payload["ok"] is True
+
+
 def test_missing_key():
     client = XmediClient(api_key="", base_url="https://api.xmedi.cn/api/v1", http=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500))))
     payload = json.loads(api.account_balance(client=client))
