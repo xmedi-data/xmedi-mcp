@@ -7,8 +7,10 @@
 ## 安装
 
 ```bash
-pip install "xmedi-mcp @ git+https://github.com/xmedi-data/xmedi-mcp.git"
+pip install xmedi-mcp
 ```
+
+PyPI 页面：https://pypi.org/project/xmedi-mcp/ 。也可以从 GitHub 源码安装：`pip install "xmedi-mcp @ git+https://github.com/xmedi-data/xmedi-mcp.git"`。
 
 ## 配置
 
