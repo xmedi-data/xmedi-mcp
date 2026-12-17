@@ -1,6 +1,6 @@
 # 极媒数据 MCP
 
-用顾客自己的 API Key，在本机把极媒数据接到 Cursor 或 Claude。每个工具对应一次 API 调用，成功才扣费。费用在响应的 `_meta.cost_fen`，单位是分。
+用顾客自己的 API Key，在本机把极媒数据接到 Cursor 或 Claude。每个工具对应一次 API 调用，每次响应都带 `_meta.request_id`，出问题可凭它追溯定位。
 
 官网说明：https://www.xmedi.cn/mcp
 
@@ -35,7 +35,7 @@ Claude Desktop 使用同一条命令，写进 `claude_desktop_config.json` 的 `
 
 | 工具 | 接口 |
 | --- | --- |
-| `account_balance` | 余额，不扣费 |
+| `account_balance` | 余额查询 |
 | `wechat_search_articles` | 公众号文章搜索 |
 | `douyin_search_videos` | 抖音视频搜索 |
 | `xhs_search_notes` | 小红书笔记搜索 |
