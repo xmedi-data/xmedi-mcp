@@ -57,6 +57,6 @@ Claude Desktop 使用同一条命令，写进 `claude_desktop_config.json` 的 `
 | `channels_resolve_feed` | 视频号作品短链解析 |
 | `channels_feed_comments` | 视频号一级评论 |
 
-`ok` 为 false，或 `error_code` 为 `INSUFFICIENT_BALANCE` 时停止。翻页只回传上一轮的 `data.next_cursor`。用户没有要求下一页时不要继续翻。
+`ok` 为 false，或 `error_code` 为 `INSUFFICIENT_BALANCE` 时停止。翻页只回传上一轮的 `data.next_cursor`。抖音视频搜索的旧纯数字游标已失效，从第一页重取。用户没有要求下一页时不要继续翻。
 
 技能说明：https://github.com/xmedi-data/xmedi-skills
