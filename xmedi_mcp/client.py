@@ -7,8 +7,11 @@ from typing import Any
 
 import httpx
 
+from xmedi_mcp import __version__
+
 DEFAULT_BASE_URL = "https://api.xmedi.cn/api/v1"
 KEY_HEADER = "X-XMEDI-Key"
+CLIENT_HEADER = "X-XMEDI-Client"
 
 
 class XmediError(Exception):
@@ -39,7 +42,11 @@ class XmediClient:
         if not self.api_key:
             raise XmediError("MISSING_API_KEY", "未设置 XMEDI_API_KEY。请到 https://www.xmedi.cn 创建 API Key。")
         url = self.base_url + path
-        headers = {KEY_HEADER: self.api_key, "Accept": "application/json"}
+        headers = {
+            KEY_HEADER: self.api_key,
+            "Accept": "application/json",
+            CLIENT_HEADER: f"xmedi-mcp/{__version__}",
+        }
         kwargs: dict[str, Any] = {"headers": headers}
         if body is not None:
             headers["Content-Type"] = "application/json"

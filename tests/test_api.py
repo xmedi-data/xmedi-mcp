@@ -20,6 +20,7 @@ def test_balance_reads_fen_and_sends_key():
     def handler(request: httpx.Request) -> httpx.Response:
         seen["path"] = request.url.path
         seen["key"] = request.headers.get("X-XMEDI-Key")
+        seen["client"] = request.headers.get("X-XMEDI-Client")
         seen["method"] = request.method
         return httpx.Response(200, json={"code": 0, "message": "ok", "data": {"balance_fen": 1200, "cash_fen": 1000, "bonus_fen": 200}})
 
@@ -28,6 +29,7 @@ def test_balance_reads_fen_and_sends_key():
     assert seen["method"] == "GET"
     assert seen["path"] == "/api/v1/account/balance"
     assert seen["key"] == "xm_live_test_secret"
+    assert seen["client"] == "xmedi-mcp/0.2.2"
     assert payload["ok"] is True
     assert payload["data"]["balance_fen"] == 1200
     assert payload["_meta"]["cost_fen"] == 0

@@ -1,8 +1,10 @@
 # 极媒数据 MCP
 
-用顾客自己的 API Key，在本机把极媒数据接到 Cursor 或 Claude。每个工具对应一次 API 调用，每次响应都带 `_meta.request_id`，出问题可凭它追溯定位。
+用顾客自己的 API Key，在本机把极媒数据接到 Cursor、Claude Desktop 或 Codex。每个工具对应一次 API 调用，每次响应都带 `_meta.request_id`，出问题可凭它追溯定位。
 
 官网说明：https://www.xmedi.cn/mcp
+
+MCP 没有的接口，用同一把 Key 直接调 REST：https://www.xmedi.cn/docs
 
 ## 安装
 
@@ -14,7 +16,7 @@ PyPI 页面：https://pypi.org/project/xmedi-mcp/ 。也可以从 GitHub 源码�
 
 ## 配置
 
-在 https://www.xmedi.cn 注册并创建 API Key。Cursor 的 MCP 配置：
+在 https://www.xmedi.cn/agent 注册并创建 API Key。人也可以走网页注册。Cursor 的 MCP 配置：
 
 ```json
 {
@@ -29,13 +31,30 @@ PyPI 页面：https://pypi.org/project/xmedi-mcp/ 。也可以从 GitHub 源码�
 }
 ```
 
-Claude Desktop 使用同一条命令，写进 `claude_desktop_config.json` 的 `mcpServers`。可选环境变量 `XMEDI_BASE_URL`，默认 `https://api.xmedi.cn/api/v1`。
+Claude Desktop 使用同一条命令，写进 `claude_desktop_config.json` 的 `mcpServers`。
+
+Codex：
+
+```bash
+codex mcp add xmedi --env XMEDI_API_KEY=xm_live_... -- xmedi-mcp
+```
+
+或写入 `~/.codex/config.toml`：
+
+```toml
+[mcp_servers.xmedi]
+command = "xmedi-mcp"
+env = { XMEDI_API_KEY = "xm_live_..." }
+tool_timeout_sec = 120
+```
+
+Key 放环境变量，不要写进仓库。部分数据接口要等待数十秒，可把 `tool_timeout_sec` 调到与等待时间匹配。可选环境变量 `XMEDI_BASE_URL`，默认 `https://api.xmedi.cn/api/v1`。
 
 ## 工具
 
 | 工具 | 接口 |
 | --- | --- |
-| `account_balance` | 余额查询 |
+| `account_balance` | 余额，不扣费 |
 | `wechat_search_articles` | 公众号文章搜索 |
 | `douyin_search_videos` | 抖音视频搜索 |
 | `xhs_search_notes` | 小红书笔记搜索 |
