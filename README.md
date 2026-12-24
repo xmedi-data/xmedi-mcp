@@ -2,9 +2,9 @@
 
 用顾客自己的 API Key，在本机把极媒数据接到 Cursor、Claude Desktop 或 Codex。每个工具对应一次 API 调用，每次响应都带 `_meta.request_id`，出问题可凭它追溯定位。
 
-官网说明：https://www.xmedi.cn/mcp
+官网说明：https://www.xmedi.cn/mcp?utm_source=pypi
 
-MCP 没有的接口，用同一把 Key 直接调 REST：https://www.xmedi.cn/docs
+MCP 没有的接口，用同一把 Key 直接调 REST：https://www.xmedi.cn/docs?utm_source=pypi
 
 ## 安装
 
@@ -16,7 +16,7 @@ PyPI 页面：https://pypi.org/project/xmedi-mcp/ 。也可以从 GitHub 源码�
 
 ## 配置
 
-在 https://www.xmedi.cn/agent 注册并创建 API Key。人也可以走网页注册。Cursor 的 MCP 配置：
+在 https://www.xmedi.cn/agent?utm_source=pypi 注册并创建 API Key。人也可以走网页注册。Cursor 的 MCP 配置：
 
 ```json
 {
