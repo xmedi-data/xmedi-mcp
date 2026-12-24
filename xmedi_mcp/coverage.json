@@ -19,6 +19,24 @@
       "billable": true
     },
     {
+      "name": "wechat_article_detail",
+      "slug": "wechat.articles.detail",
+      "skill": "xmedi-social-search",
+      "method": "POST",
+      "path": "/wechat/articles/detail",
+      "paging": "none",
+      "billable": true
+    },
+    {
+      "name": "wechat_article_html",
+      "slug": "wechat.articles.html",
+      "skill": "xmedi-social-search",
+      "method": "POST",
+      "path": "/wechat/articles/html",
+      "paging": "none",
+      "billable": true
+    },
+    {
       "name": "douyin_search_videos",
       "slug": "douyin.search.videos",
       "skill": "xmedi-social-search",
@@ -69,6 +87,15 @@
       "skill": "xmedi-account-posts",
       "method": "POST",
       "path": "/xhs/users/notes",
+      "paging": "cursor",
+      "billable": true
+    },
+    {
+      "name": "wechat_account_posts",
+      "slug": "wechat.accounts.posts",
+      "skill": "xmedi-account-posts",
+      "method": "POST",
+      "path": "/wechat/accounts/posts/list",
       "paging": "cursor",
       "billable": true
     },

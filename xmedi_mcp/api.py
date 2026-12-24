@@ -76,6 +76,40 @@ def wechat_search_articles(
     )
 
 
+def wechat_article_detail(
+    url: str | None = None,
+    article_url: str | None = None,
+    article_id: str | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    return _one(
+        "wechat_article_detail",
+        "url、article_url、article_id 只能填一个。已有文章链接时不要先搜索。",
+        client,
+        url=url,
+        article_url=article_url,
+        article_id=article_id,
+    )
+
+
+def wechat_article_html(
+    url: str | None = None,
+    article_url: str | None = None,
+    article_id: str | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    return _one(
+        "wechat_article_html",
+        "url、article_url、article_id 只能填一个。只要排版时才调，不要和详情连着打同一条。",
+        client,
+        url=url,
+        article_url=article_url,
+        article_id=article_id,
+    )
+
+
 def douyin_search_videos(
     keyword: str,
     cursor: str | None = None,
@@ -189,6 +223,30 @@ def xhs_user_notes(
         user_id=user_id,
         share_url=share_url,
     )
+
+
+def wechat_account_posts(
+    account_id: str | None = None,
+    gh_id: str | None = None,
+    cursor: str | None = None,
+    page: int | None = None,
+    page_size: int | None = None,
+    *,
+    client: XmediClient | None = None,
+) -> str:
+    try:
+        body = exactly_one(
+            "account_id 与 gh_id 只能填一个，都是 gh_ 开头的原始 ID。不要按公众号名称猜测。",
+            account_id=account_id,
+            gh_id=gh_id,
+        )
+    except XmediError as exc:
+        return as_error_json(exc)
+    ident = next(iter(body.values()))
+    if not str(ident).startswith("gh_"):
+        return as_error_json(XmediError("VALIDATION_ERROR", "只接受 gh_ 开头的原始 ID。没有原始 ID 时停下来问用户，不要按名称猜测。"))
+    body.update(compact(cursor=cursor, page=page, page_size=page_size))
+    return call("wechat_account_posts", body, client=client)
 
 
 def douyin_resolve_id(

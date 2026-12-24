@@ -31,7 +31,7 @@ class XmediClient:
     ) -> None:
         self.api_key = api_key if api_key is not None else os.environ.get("XMEDI_API_KEY", "")
         self.base_url = (base_url or os.environ.get("XMEDI_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
-        self._http = http or httpx.Client(timeout=60)
+        self._http = http or httpx.Client(timeout=120)
         self._owns_http = http is None
 
     def close(self) -> None:

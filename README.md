@@ -58,12 +58,15 @@ Key 放环境变量，不要写进仓库。部分数据接口要等待数十秒�
 | --- | --- |
 | `account_balance` | 余额，不扣费 |
 | `wechat_search_articles` | 公众号文章搜索 |
+| `wechat_article_detail` | 公众号文章详情 |
+| `wechat_article_html` | 公众号文章正文 HTML |
 | `douyin_search_videos` | 抖音视频搜索 |
 | `xhs_search_notes` | 小红书笔记搜索 |
 | `douyin_video_detail` | 抖音视频详情 |
 | `xhs_note_detail` | 小红书笔记详情 |
 | `douyin_user_posts` | 抖音账号作品 |
 | `xhs_user_notes` | 小红书账号笔记 |
+| `wechat_account_posts` | 公众号历史发文 |
 | `douyin_resolve_id` | 抖音链接解析 |
 | `douyin_video_comments` | 抖音一级评论 |
 | `xhs_resolve_id` | 小红书链接解析 |

@@ -45,6 +45,26 @@ def wechat_search_articles(
 
 
 @mcp.tool()
+def wechat_article_detail(
+    url: str | None = None,
+    article_url: str | None = None,
+    article_id: str | None = None,
+) -> str:
+    """根据公众号文章链接取出纯文本正文。url、article_url、article_id 只能填一个。已有链接时不要先搜索。失败不要改关键词再搜。不要和 wechat_article_html 连着打同一条。"""
+    return api.wechat_article_detail(url=url, article_url=article_url, article_id=article_id)
+
+
+@mcp.tool()
+def wechat_article_html(
+    url: str | None = None,
+    article_url: str | None = None,
+    article_id: str | None = None,
+) -> str:
+    """根据公众号文章链接取出带排版的正文 HTML。url、article_url、article_id 只能填一个。只要排版或图片时才调。默认正文走 wechat_article_detail，不要和详情连着打同一条。"""
+    return api.wechat_article_html(url=url, article_url=article_url, article_id=article_id)
+
+
+@mcp.tool()
 def douyin_search_videos(
     keyword: str,
     cursor: str | None = None,
@@ -125,6 +145,24 @@ def xhs_user_notes(
     return api.xhs_user_notes(
         user_id=user_id,
         share_url=share_url,
+        cursor=cursor,
+        page=page,
+        page_size=page_size,
+    )
+
+
+@mcp.tool()
+def wechat_account_posts(
+    account_id: str | None = None,
+    gh_id: str | None = None,
+    cursor: str | None = None,
+    page: int | None = None,
+    page_size: int | None = None,
+) -> str:
+    """拉取指定公众号的历史发文。account_id 与 gh_id 只能填一个，都是 gh_ 开头的原始 ID。没有原始 ID 时停下来问用户，不要按名称猜测。下一页回传 data.next_cursor。接口可能要等数十秒。"""
+    return api.wechat_account_posts(
+        account_id=account_id,
+        gh_id=gh_id,
         cursor=cursor,
         page=page,
         page_size=page_size,

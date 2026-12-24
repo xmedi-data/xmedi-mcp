@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://www.xmedi.cn/mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "xmedi-mcp",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "transport": {
         "type": "stdio"
       },

@@ -29,7 +29,7 @@ def test_balance_reads_fen_and_sends_key():
     assert seen["method"] == "GET"
     assert seen["path"] == "/api/v1/account/balance"
     assert seen["key"] == "xm_live_test_secret"
-    assert seen["client"] == "xmedi-mcp/0.2.3"
+    assert seen["client"] == "xmedi-mcp/0.2.4"
     assert payload["ok"] is True
     assert payload["data"]["balance_fen"] == 1200
     assert payload["_meta"]["cost_fen"] == 0
@@ -119,6 +119,61 @@ def test_channels_feeds_list_requires_channel_id_and_posts_body():
     payload = json.loads(raw)
     assert seen["path"] == "/api/v1/wechat/channels/feeds/list"
     assert seen["body"] == {"channel_id": "v2_x@finder", "cursor": "c1"}
+    assert payload["ok"] is True
+
+
+def test_wechat_article_detail_posts_one_identifier():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["path"] = request.url.path
+        seen["body"] = json.loads(request.content.decode())
+        return httpx.Response(200, json={"code": 0, "message": "ok", "data": {"title": "示例", "content": "正文"}})
+
+    missing = json.loads(api.wechat_article_detail(url="https://mp.weixin.qq.com/s/a", article_id="sn1", client=_client(handler)))
+    assert missing["error_code"] == "VALIDATION_ERROR"
+    assert "path" not in seen
+
+    raw = api.wechat_article_detail(url="https://mp.weixin.qq.com/s/a", client=_client(handler))
+    payload = json.loads(raw)
+    assert seen["path"] == "/api/v1/wechat/articles/detail"
+    assert seen["body"] == {"url": "https://mp.weixin.qq.com/s/a"}
+    assert payload["ok"] is True
+
+
+def test_wechat_article_html_posts_article_id():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["path"] = request.url.path
+        seen["body"] = json.loads(request.content.decode())
+        return httpx.Response(200, json={"code": 0, "message": "ok", "data": {"html": "<p>示例</p>"}})
+
+    raw = api.wechat_article_html(article_id="sn1", client=_client(handler))
+    payload = json.loads(raw)
+    assert seen["path"] == "/api/v1/wechat/articles/html"
+    assert seen["body"] == {"article_id": "sn1"}
+    assert payload["ok"] is True
+
+
+def test_wechat_account_posts_requires_gh_id():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["path"] = request.url.path
+        seen["body"] = json.loads(request.content.decode())
+        return httpx.Response(200, json={"code": 0, "message": "ok", "data": {"items": [], "has_more": False}})
+
+    named = json.loads(api.wechat_account_posts(account_id="人民日报", client=_client(handler)))
+    assert named["error_code"] == "VALIDATION_ERROR"
+    both = json.loads(api.wechat_account_posts(account_id="gh_a", gh_id="gh_b", client=_client(handler)))
+    assert both["error_code"] == "VALIDATION_ERROR"
+    assert "path" not in seen
+
+    raw = api.wechat_account_posts(gh_id="gh_363b924965e9", cursor="c1", client=_client(handler))
+    payload = json.loads(raw)
+    assert seen["path"] == "/api/v1/wechat/accounts/posts/list"
+    assert seen["body"] == {"gh_id": "gh_363b924965e9", "cursor": "c1"}
     assert payload["ok"] is True
 
 
