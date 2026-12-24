@@ -1,5 +1,7 @@
 # 极媒数据 MCP
 
+mcp-name: io.github.xmedi-data/xmedi-mcp
+
 用顾客自己的 API Key，在本机把极媒数据接到 Cursor、Claude Desktop 或 Codex。每个工具对应一次 API 调用，每次响应都带 `_meta.request_id`，出问题可凭它追溯定位。
 
 官网说明：https://www.xmedi.cn/mcp?utm_source=pypi

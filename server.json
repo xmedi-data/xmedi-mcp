@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xmedi-data/xmedi-mcp",
+  "title": "XMedi Data MCP",
+  "description": "Local MCP for WeChat, Douyin, Xiaohongshu and Channels public data.",
+  "repository": {
+    "url": "https://github.com/xmedi-data/xmedi-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.xmedi.cn/mcp",
+  "version": "0.2.3",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "xmedi-mcp",
+      "version": "0.2.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XMEDI_API_KEY",
+          "description": "XMedi Data API Key",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

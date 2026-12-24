@@ -29,7 +29,7 @@ def test_balance_reads_fen_and_sends_key():
     assert seen["method"] == "GET"
     assert seen["path"] == "/api/v1/account/balance"
     assert seen["key"] == "xm_live_test_secret"
-    assert seen["client"] == "xmedi-mcp/0.2.2"
+    assert seen["client"] == "xmedi-mcp/0.2.3"
     assert payload["ok"] is True
     assert payload["data"]["balance_fen"] == 1200
     assert payload["_meta"]["cost_fen"] == 0
